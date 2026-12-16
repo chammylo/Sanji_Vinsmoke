@@ -54,14 +54,12 @@ if __name__ == "__main__":
     moore = MooreMachine()
     mealy = MealyMachine()
 
-    # Замер времени для Мура
     start_moore = time.perf_counter()
     for e in events:
         moore.step(e)
         _ = moore.get_output()
     time_moore = time.perf_counter() - start_moore
 
-    # Замер времени для Мили
     start_mealy = time.perf_counter()
     for e in events:
         _ = mealy.process(e)
@@ -71,29 +69,27 @@ if __name__ == "__main__":
     print(f"Время работы автомата Мили: {time_mealy:.6f} сек.")
 
 
+# Машина Тьюринга
 class TuringMachine:
     def __init__(self, tape_str):
         self.tape = list(tape_str) + ['_']
         self.head = 0
-        self.state = 'q_RED'  # Начальное состояние (горит Красный)
+        self.state = 'q_RED'
 
         self.rules = {
-            # Из состояния Красный (q_RED)
+
             ('q_RED', 'T'): ('Y', 'R', 'q_YELLOW'),
             ('q_RED', 'B'): ('M', 'R', 'q_BLINK'),
             ('q_RED', '_'): ('_', 'N', 'HALT'),
 
-            # Из состояния Желтый (q_YELLOW)
             ('q_YELLOW', 'T'): ('G', 'R', 'q_GREEN'),
             ('q_YELLOW', 'B'): ('M', 'R', 'q_BLINK'),
             ('q_YELLOW', '_'): ('_', 'N', 'HALT'),
 
-            # Из состояния Мигающий зеленый (q_BLINK)
             ('q_BLINK', 'T'): ('G', 'R', 'q_GREEN'),
             ('q_BLINK', 'B'): ('M', 'R', 'q_BLINK'),
             ('q_BLINK', '_'): ('_', 'N', 'HALT'),
 
-            # Из состояния Зеленый (q_GREEN)
             ('q_GREEN', 'T'): ('R', 'R', 'q_RED'),
             ('q_GREEN', 'B'): ('G', 'R', 'q_GREEN'),
             ('q_GREEN', '_'): ('_', 'N', 'HALT'),
